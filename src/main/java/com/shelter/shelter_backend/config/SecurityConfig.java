@@ -41,6 +41,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/help-offers/**").authenticated()
                         .requestMatchers("/api/reports/**").hasRole("EMPLOYEE")
                         .requestMatchers("/api/contract/**").authenticated()
+                        .requestMatchers("/api/notifications/**").authenticated()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
