@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface AdoptionApplicationRepository extends JpaRepository<AdoptionApplication, Long> {
     List<AdoptionApplication> findByClientId(Long clientId);
+    List<AdoptionApplication> findByAnimalId(Long animalId);
     List<AdoptionApplication> findByStatus(String status);
     List<AdoptionApplication> findBySubmissionDateBetween(LocalDate from, LocalDate to);
 }

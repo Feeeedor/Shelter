@@ -7,9 +7,7 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "applications")
 @Getter @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@Builder
+@NoArgsConstructor @AllArgsConstructor @Builder
 public class AdoptionApplication {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
