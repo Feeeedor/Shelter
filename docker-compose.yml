@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    container_name: shelter-postgres
+    environment:
+      POSTGRES_DB: shelter_db
+      POSTGRES_USER: shelter_user
+      POSTGRES_PASSWORD: shelter_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shelter_user -d shelter_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  shelter-backend:
+    build: .
+    container_name: shelter-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/shelter_db
+      SPRING_DATASOURCE_USERNAME: shelter_user
+      SPRING_DATASOURCE_PASSWORD: shelter_pass
+      JWT_SECRET: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+      JWT_EXPIRATION: 86400000
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
