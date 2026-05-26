@@ -7,12 +7,6 @@ public enum ProcedureType {
     TREATMENT("Лечение");
 
     private final String displayName;
-
-    ProcedureType(String displayName) {
-        this.displayName = displayName;
-    }
-
-    public String getDisplayName() {
-        return displayName;
-    }
+    ProcedureType(String displayName) { this.displayName = displayName; }
+    public String getDisplayName() { return displayName; }
 }
