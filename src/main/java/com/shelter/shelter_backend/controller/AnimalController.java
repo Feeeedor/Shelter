@@ -59,4 +59,12 @@ public class AnimalController {
         animalService.deleteAnimal(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/admin/list")
+    @PreAuthorize("hasAnyRole('EMPLOYEE', 'ADMIN')")
+    public ResponseEntity<List<AnimalDto>> getAllAnimals() {
+        return ResponseEntity.ok(animalService.getAllAnimals()); // метод должен быть в сервисе
+    }
+
+
 }

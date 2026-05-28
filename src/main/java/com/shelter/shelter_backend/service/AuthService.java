@@ -24,6 +24,7 @@ public class AuthService {
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
     private final ClientRepository clientRepository;
+
     public AuthResponse register(RegisterRequest request) {
         if (userRepository.findByEmail(request.getEmail()).isPresent()) {
             throw new RuntimeException("Email already exists");
@@ -49,6 +50,7 @@ public class AuthService {
         String token = jwtService.generateToken(user.getEmail(), user.getRole());
         return AuthResponse.builder()
                 .token(token)
+                .userId(user.getId())   // ✅ добавлено
                 .email(user.getEmail())
                 .fullName(user.getFullName())
                 .role(user.getRole())
@@ -64,6 +66,7 @@ public class AuthService {
         String token = jwtService.generateToken(user.getEmail(), user.getRole());
         return AuthResponse.builder()
                 .token(token)
+                .userId(user.getId())   // ✅ добавлено
                 .email(user.getEmail())
                 .fullName(user.getFullName())
                 .role(user.getRole())
